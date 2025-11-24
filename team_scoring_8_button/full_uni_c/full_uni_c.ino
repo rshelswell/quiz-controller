@@ -377,13 +377,24 @@ void show_points() {
     team_2_scroll = PA_SCROLL_LEFT;
   } 
 
-  // update display zones 0, 1, for points score
-  disp.displayZoneText(1, s2, PA_LEFT, 80, team_2_scroll, team_2_scroll);
-  disp.displayZoneText(0, s1, PA_RIGHT, 80, team_1_scroll, team_1_scroll);
-  disp.displayClear(0);
-  disp.displayClear(1);
-  disp.displayReset(0);
-  disp.displayReset(1);
+  if (answered) {
+    // update live_players' team score only
+    if (live_player < 5) {
+      disp.displayZoneText(0, s1, PA_RIGHT, 80, team_1_scroll, team_1_scroll);
+      disp.displayClear(0);
+      disp.displayClear(0);
+    } else {
+      disp.displayZoneText(1, s2, PA_LEFT, 80, team_2_scroll, team_2_scroll);
+      disp.displayClear(1);
+      disp.displayClear(1);
+
+    }
+  } else {
+    // update all scores (initial setup only)
+    disp.displayZoneText(0, "0", PA_RIGHT, 0, team_1_scroll, team_1_scroll);
+    disp.displayZoneText(1, "0", PA_LEFT, 0, team_2_scroll, team_2_scroll);
+    disp.displayReset();
+  }
 }
 
 byte getStatus() {
